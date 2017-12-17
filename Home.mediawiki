@@ -46,11 +46,11 @@ The Add-On's default "click based" point finding code a proof-of-concept which m
 # In Blender, go to:&nbsp; File > User Preferences > Add-ons
 # Remove any older versions of "Exact Edit" (if there are any)
 # Press the "Install From File" button and select the exact_edit_v0.0.0.zip file you just downloaded.
-# Enable the Add-On by clicking on the box to the left of Add-On's name (Exact Edit / Exact Edit Rotate)
+# Enable the add-on by clicking on the box to the left of Add-On's name (Exact Edit / Exact Edit Rotate)
 
 ===Basic Usage===
-Launch the Add-On from the 3D View by opening the Spacebar menu by typing in: Exact Edit<br>
-After launching the addon it will be in "Point Click" mode where you can 
+Launch the add-on from the 3D View by opening the Spacebar menu by typing in: Exact Edit<br>
+After launching the add-on it will be in "Point Click" mode where you can 
 add up to 2 or 3 "reference points" using the "Add Selected" button or by clicking the Left Mouse Button.
 
 ===Adding points===
@@ -150,7 +150,7 @@ its original location.
 
 ===Overview===
 
-Exact Edit Rotate enables the creaetion of a custom rotation axis using 1 or more reference points. The location of the rotation axis depends on the number of reference points:
+Exact Edit Rotate enables the creation of a custom rotation axis using 1 or more reference points. The location of the rotation axis depends on the number of reference points:
 * 1 point: rotation axis is the global axis lock going through the point (if an axis lock is set)
 * 2 points: rotation axis is the line connecting the 2 points
 * 3 points: rotation axis is the "face normal" of Anchor-Pivot-Free "face" going through the Pivot's location
