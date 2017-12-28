@@ -1,5 +1,7 @@
 =Exact Edit=
 
+For the older version's wiki, please visit this page: [[Exact Edit Alpha]]
+
 {|
 |+ ScriptInfo
 |-
