@@ -15,7 +15,7 @@ For the older version's wiki, please visit this page: [[Exact Edit Alpha]]
 | Spacebar Menu > "Exact Edit"
 |-
 ! scope="row" | Version
-| 0,0,0
+| 0,1,0
 |-
 ! scope="row" | Blender
 | 2.77 - 2.79
@@ -30,34 +30,24 @@ For the older version's wiki, please visit this page: [[Exact Edit Alpha]]
 | GPL
 |}
 
-===Overview===
-
-Exact Edit is a collection of editing tools that allows you to precisely set the distance and rotation for objects or geometry. The distance and rotation are set using "reference points" (3D coordinates) that act as the basis for the transformation. The purpose of Exact Edit is to make certain forms of precise editing (like CAD work or mechanical animations) easier with Blender easier.
-
-This add-on currently works in both Object and Edit Modes, and only performs a transformation on selected objects (unselected objects will not be affected).
-<!--
-[[File:Xoffsets_transl_example_1.png|thumb|600px|left|Exact Edit distance adjust example]]
-
-{{Clr}}
--->
 ===Performance Note===
 The Add-On's default "click based" point finding code a proof-of-concept which may have performance issues. For basic scenes this will not be noticeable, but for complex scenes and meshes (vertex counts beyond the 10K to 30K range) performance will take a major hit. For this reason, the "Add Selected" button is recommended instead for complex scenes.
 
 ===Install instructions===
-# Save the zip file of the version you want from the release branch to your computer (e.g. exact_edit_v0.0.0.zip)
+# Save the zip file of the version you want from the release branch to your computer (e.g. exact_edit_v0.1.0.zip)
 # In Blender, go to:&nbsp; File > User Preferences > Add-ons
 # Remove any older versions of "Exact Edit" (if there are any)
 # Press the "Install From File" button and select the exact_edit_v0.0.0.zip file you just downloaded.
 # Enable the add-on by clicking on the box to the left of Add-On's name (Exact Edit / Exact Edit Rotate)
 
 ===Basic Usage===
-Launch the add-on from the 3D View by opening the Spacebar menu by typing in: Exact Edit<br>
+Launch the add-on either from the Toolbar Menu or the Spacebar menu in the 3D View (by opening the by typing in: XEdit)<br>
 After launching the add-on it will be in "Point Click" mode where you can 
 add up to 2 or 3 "reference points" using the "Add Selected" button or by clicking the Left Mouse Button.
 
 ===Adding points===
-To add reference points with the "Add Selected" button, select an object or vertex (if in Edit Mode) and click on the "Add Selected" button.  To add reference points with the Left Mouse Button 
-click on/near an object origin or a vertex and a point will be placed at the coordinate closest to the location you clicked (except when nothing is near the mouse cursor). 
+To add reference points with the "Add Selected" button, select an object or vertex, edge, or face (if in Edit Mode) and click on the "Add Selected" button.  To add reference points with the Left Mouse Button 
+click on/near an object origin or a vertex and a point will be placed at the coordinate closest to the location you clicked (except when nothing is near the mouse cursor).
 The order in which reference points are added determines their function and color:
 * 1st point set is the "Free" (green)
 * 2nd point set is the "Anchor" (red)
@@ -76,6 +66,20 @@ Reference points can be relocated with grab mode. To "grab" an existing referenc
 ===Mid point mode===
 Mid point mode averages all points added while mid point mode is running and finds the center / mid point of the added points.  To enter mid point mode, highlight an existing reference point with the mouse, hold shift, and then left click on the highlighted point. "Averaging points" are added and removed the same way as regular reference points (Left click or Add Selected Button). To leave Mid point mode, hold shift and press the left mouse button. Note if all averaging points are removed when mid point mode is running the edited reference point will be removed and mid point mode will exit.
 
+
+==Exact Edit Set Measure==
+
+===Overview===
+
+Exact Edit is a collection of editing tools that allows you to precisely set the distance and rotation for objects or geometry. The distance and rotation are set using "reference points" (3D coordinates) that act as the basis for the transformation. The purpose of Exact Edit is to make certain forms of precise editing (like CAD work or mechanical animations) easier with Blender easier.
+
+This add-on currently works in both Object and Edit Modes, and only performs a transformation on selected objects (unselected objects will not be affected).
+<!--
+[[File:Xoffsets_transl_example_1.png|thumb|600px|left|Exact Edit distance adjust example]]
+
+{{Clr}}
+-->
+
 ===Entering a new measurement===
 After you add 2 or 3 points, a "button" will appear in the 3D View 
 displaying the distance or angle between the reference points. If 
@@ -85,9 +89,10 @@ dialog box and click "OK", a translation (move) or rotation will be
 performed (depending on which mode was active) to make the existing measurement become the entered measurement.
 
 ===Available transform modes===
-Translate and Rotation.
-* Translate mode is active when only 2 points were added.
-* Rotate mode active when 3 points are added.
+Translate, Scale, and Rotate. The active mode will be displayed in the top left corner of the screen. If more than one mode is available, the active mode can be changed using the up and down arrows.
+* Translate mode: active when only 2 points were added
+* Scale mode: active when only 2 points were added
+* Rotate mode: active when 3 points are added
 
 ===Direction of Movement===
 When a new measurement is input with the dialog box, the Free point will 
@@ -115,15 +120,13 @@ around the "face normal" of Anchor-Pivot-Free "face" coming off the Pivot's
 location. You will not be able to do a rotation without an axis lock set if 
 the original rotation value was 0 or 180 degrees.
 
-<!--
 ===Scale mode===
-(Object Mode Only) If scale mode is active and no axis lock set, the whole 
-object is scaled up or down so the distance between the Anchor and Free points 
+If scale mode is active and no axis lock set, all selected objects are scaled 
+up or down in 3 dimensions so the distance between the Anchor and Free points 
 matches the distance input with the dialog box. If an axis lock was set, the 
-object will scale only along the selected axis. Note that the object is 
-scaled in the direction of the Free point with the Anchor point maintaining 
-its original location.
--->
+object will scale only along the selected axis. Note that the scale is done 
+in the direction of the Free point with the Anchor point maintaining its 
+original location.
 
 ===Notes===
 * You cannot assign more than 1 reference point to a given 3D location (Points can't share the same coordinates).
@@ -148,7 +151,7 @@ its original location.
  LMB        (mid point mode) place / remove averaging point
 
 
-==Exact Edit Rotate==
+==Exact Edit Free Rotate==
 
 ===Overview===
 
@@ -162,4 +165,3 @@ Exact Edit Rotate enables the creation of a custom rotation axis using 1 or more
 * Adding and removing of reference points along with grab and mid point modes work the same as above.
 * Axis locks can only be set with 1 reference point. If additional points are added the axis lock is removed.
 * Right mouse button will cancel an active rotation.
-
