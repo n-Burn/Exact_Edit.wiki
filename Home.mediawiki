@@ -149,6 +149,7 @@ original location.
  LMB        (grab mode) place / swap point
  Shift+LMB  enter / exit mid point mode
  LMB        (mid point mode) place / remove averaging point
+ Up/Down    Change transform mode
 
 
 ==Exact Edit Free Rotate==
