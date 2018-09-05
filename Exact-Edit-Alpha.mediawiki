@@ -3,7 +3,7 @@ Wiki page for older (discontinued) alpha version formerly known as Exact Offsets
 =Exact Offsets=
 
 {|
-|+ ScriptInfo
+|+ Script Info
 |-
 ! scope="row" | Name
 | Exact Edit alpha
