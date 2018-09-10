@@ -3,7 +3,7 @@
 For the older version's wiki, please visit this page: [[Exact Edit Alpha]]
 
 {|
-|+ ScriptInfo
+|+ Script Info
 |-
 ! scope="row" | Name
 | Exact Edit
@@ -15,7 +15,7 @@ For the older version's wiki, please visit this page: [[Exact Edit Alpha]]
 | Spacebar Menu > "Exact Edit"
 |-
 ! scope="row" | Version
-| 0,1,0
+| 0, 2, 0
 |-
 ! scope="row" | Blender
 | 2.77 - 2.79
@@ -64,8 +64,24 @@ Examples:
 Reference points can be relocated with grab mode. To "grab" an existing reference point, move the mouse cursor on top of the point so it highlights black and press the "G" button. While a point is "grabbed" a new location can be set the same way as with adding a point (left clicking or by using the "Add Selected" button). If the "grabbed" reference point is moved over another reference point, left clicking on the second highlighted point will swap the locations of the two points. Pressing "G" or left clicking when the mouse cursor is not near any objects will cancel the grab and the grabbed reference point will return to its original location.
 
 ===Mid point mode===
-Mid point mode averages all points added while mid point mode is running and finds the center / mid point of the added points.  To enter mid point mode, highlight an existing reference point with the mouse, hold shift, and then left click on the highlighted point. "Averaging points" are added and removed the same way as regular reference points (Left click or Add Selected Button). To leave Mid point mode, hold shift and press the left mouse button. Note if all averaging points are removed when mid point mode is running the edited reference point will be removed and mid point mode will exit.
+Mid point mode averages all points added while mid point mode is running and finds the center / mid point of the added points.  To enter mid point mode, highlight an existing reference point with the mouse, hold shift, and then left click on the highlighted point. "Averaging points" are added and removed the same way as regular reference points (Left click or Add Selected button). To leave Mid point mode, hold shift and press the left mouse button. Note if all averaging points are removed when mid point mode is running the edited reference point will be removed and mid point mode will exit.
 
+Clicking on the "Add Selected" button while holding shift can allow for creation of "new" mid points or exiting Mid point mode. Overview below:
+
+{| class="wikitable"
+|-
+! Mode
+! Description
+|-
+| none
+| if 2 or fewer reference points, add new reference point as the mid point base, enter mid point mode, and add all selected verts or objects as averaging points
+|-
+| grab
+| same as with none, but using the 'grabbed' point as the mid point base
+|-
+| mid
+| add all selected verts or objects as averaging points and exit mid point mode
+|}
 
 ==Exact Edit Set Measure==
 
